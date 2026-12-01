@@ -5,6 +5,7 @@ import { useApp } from "../store/AppContext";
 import Card from "../components/Card";
 import Button from "../components/Button";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 export default function Details() {
   const { id } = useParams();
   const { addToCart } = useApp();
@@ -13,7 +14,7 @@ export default function Details() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3001/api/items/${id}`)
+      .get(`${BASE_URL}/api/items/${id}`)
       .then((res) => setItem(res.data))
       .catch(() => setError("Товар не найден"));
   }, [id]);
