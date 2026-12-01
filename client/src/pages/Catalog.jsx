@@ -6,7 +6,8 @@ import Card from "../components/Card";
 import Button from "../components/Button";
 import styles from "../App.module.css";
 
-const API_URL = "http://localhost:3001/api/items";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+const API_URL = `${BASE_URL}/api/items`;
 
 export default function Catalog() {
   const { favorites, toggleFavorite, addToCart } = useApp();
